@@ -3,93 +3,818 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Site de aniversário personalizado com efeitos visuais elegantes">
-    <meta property="og:title" content="Feliz Aniversário!">
-    <meta property="og:description" content="Uma mensagem especial para você">
+    <meta name="description" content="Feliz Aniversário Florencio Chingui - 15 de Junho">
+    <meta property="og:title" content="Feliz Aniversário Florencio Chingui!">
+    <meta property="og:description" content="15 de Junho - Um dia muito especial">
     <meta property="og:type" content="website">
-    <title>Feliz Aniversário</title>
+    <title>Feliz Aniversário Florencio Chingui</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --tint-color: 255, 215, 180;
+            --tint-opacity: 0.08;
+            --shadow-blur: 30px;
+            --shadow-spread: -8px;
+            --shadow-color: rgba(255, 215, 180, 0.5);
+            --outer-shadow-blur: 40px;
+            --glass-radius: 30px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d1810 25%, #1a0f1a 50%, #0a1a2d 75%, #0a0a1a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: #fff;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: radial-gradient(circle, rgba(255, 215, 150, 0.8), transparent);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 150, 0.2);
+            border-radius: 50px;
+            color: rgba(255, 220, 180, 0.7);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 200, 150, 0.15);
+            border-color: rgba(255, 200, 150, 0.5);
+            color: rgba(255, 220, 180, 1);
+            box-shadow: 0 0 20px rgba(255, 180, 120, 0.2);
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 20px 40px;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HOME PAGE */
+        .home-content {
+            text-align: center;
+        }
+
+        .home-prefix {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 220, 180, 0.6);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .home-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 215, 150, 0.4);
+            box-shadow: 
+                0 0 40px rgba(255, 180, 120, 0.3),
+                0 0 80px rgba(255, 180, 120, 0.1);
+            animation: photoGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        @keyframes photoGlow {
+            from { box-shadow: 0 0 40px rgba(255, 180, 120, 0.3), 0 0 80px rgba(255, 180, 120, 0.1); }
+            to { box-shadow: 0 0 60px rgba(255, 180, 120, 0.5), 0 0 100px rgba(255, 180, 120, 0.2); }
+        }
+
+        .home-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 50px rgba(255, 200, 150, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .home-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: rgba(255, 220, 180, 0.6);
+            letter-spacing: 0.2em;
+        }
+
+        /* HAPPY BIRTHDAY PAGE */
+        .birthday-card {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            border-radius: var(--glass-radius);
+            overflow: hidden;
+        }
+
+        .birthday-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            box-shadow: inset 0 0 60px -10px rgba(255, 215, 180, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .birthday-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            -webkit-backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .birthday-content {
+            position: relative;
+            z-index: 2;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .birthday-prefix {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: rgba(255, 220, 180, 0.7);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .birthday-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(255, 200, 150, 0.5);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .birthday-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 200, 150, 0.6), transparent);
+            margin: 0 auto 30px;
+        }
+
+        .birthday-messages {
+            margin-bottom: 35px;
+        }
+
+        .birthday-msg {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(255, 220, 190, 0.75);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .birthday-msg.highlight {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255, 230, 200, 0.9);
+            margin-bottom: 25px;
+        }
+
+        .birthday-quote {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255, 200, 150, 0.8);
+            line-height: 1.7;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 2px solid rgba(255, 200, 150, 0.4);
+            text-align: left;
+        }
+
+        .birthday-cake {
+            width: 130px;
+            height: auto;
+            animation: cakeFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 15px 30px rgba(255, 180, 120, 0.3));
+            margin-bottom: 25px;
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        .birthday-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 220, 190, 0.6);
+            letter-spacing: 0.1em;
+        }
+
+        /* GALLERY PAGE */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--glass-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            box-shadow: inset 0 0 40px -10px rgba(255, 215, 180, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            -webkit-backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 180, 120, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0; right: 0;
+            z-index: 3;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: rgba(255, 220, 180, 0.9);
+            letter-spacing: 0.1em;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--glass-radius);
+            overflow: hidden;
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            box-shadow: inset 0 0 60px -10px rgba(255, 215, 180, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .modal-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            -webkit-backdrop-filter: url(#liquid-glass-filter) blur(0.5px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: rgba(255, 100, 100, 0.5);
+        }
+
+        .modal-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 215, 150, 0.4);
+            box-shadow: 0 0 40px rgba(255, 180, 120, 0.4);
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 200, 150, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .modal-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: rgba(255, 220, 180, 1);
+            text-shadow: 0 0 40px rgba(255, 200, 150, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .modal-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 200, 150, 0.6), transparent);
+            margin: 0 auto 20px;
+        }
+
+        .modal-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 220, 190, 0.7);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .modal-cake {
+            width: 100px;
+            animation: cakeFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(255, 180, 120, 0.3));
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .modal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, rgba(255, 200, 150, 0.15), rgba(255, 180, 120, 0.08));
+            border: 1px solid rgba(255, 200, 150, 0.3);
+            border-radius: 50px;
+            color: rgba(255, 220, 180, 0.9);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .modal-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 200, 150, 0.25), rgba(255, 180, 120, 0.15));
+            transform: translateY(-2px);
+        }
+
+        /* CONFETTI */
+        .confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 480px) {
+            .home-photo { width: 160px; height: 160px; }
+            .gallery-grid { grid-template-columns: 1fr; padding: 10px; }
+            .modal-content { padding: 30px 20px; }
+            .modal-photo { width: 140px; height: 140px; }
+            .birthday-content { padding: 35px 25px; }
+            .birthday-name { font-size: 1.8rem; }
+            .birthday-msg { font-size: 1rem; }
+            .birthday-quote { font-size: 1rem; padding: 15px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Tela de Personalização -->
-    <section id="customize" class="screen active" aria-label="Personalizar mensagem">
-        <div class="container">
-            <header class="header">
-                <h1 class="title">🎂</h1>
-                <p class="subtitle">Crie sua mensagem de aniversário</p>
-            </header>
-            
-            <form id="customize-form" class="form">
-                <div class="form-group">
-                    <label for="name-input">Nome</label>
-                    <input 
-                        type="text" 
-                        id="name-input" 
-                        name="name" 
-                        placeholder="Digite o nome"
-                        required
-                        autocomplete="name"
-                    >
-                </div>
-                
-                <div class="form-group">
-                    <label for="message-input">Mensagem (opcional)</label>
-                    <textarea 
-                        id="message-input" 
-                        name="message" 
-                        placeholder="Escreva uma mensagem especial"
-                        rows="3"
-                    ></textarea>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">
-                    Criar Mensagem
-                </button>
-            </form>
-            
-            <p class="hint">
-                Ou use um link: <code>index.html?name=Nome</code>
-            </p>
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="birthday">Happy Birthday</button>
+        <button class="nav-btn" data-page="gallery">Galeria</button>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+        <div class="home-content">
+            <img src="WhatsApp Image 2026-06-15 at 14.45.34.jpeg" alt="Florencio Chingui" class="home-photo">
+            <p class="home-prefix">Feliz Aniversário</p>
+            <h1 class="home-title">Florencio Chingui</h1>
+            <p class="home-subtitle">15 de Junho de 2026</p>
         </div>
     </section>
 
-    <!-- Tela Principal -->
-    <section id="main" class="screen" aria-label="Mensagem de aniversário">
-        <div class="container">
-            <header class="header">
-                <h1 id="name-display" class="name"></h1>
-                <p class="wish">Feliz Aniversário!</p>
-            </header>
-            
-            <main class="content">
-                <div id="message-display" class="message"></div>
+    <!-- HAPPY BIRTHDAY PAGE -->
+    <section id="page-birthday" class="page">
+        <div class="birthday-card">
+            <div class="birthday-content">
+                <p class="birthday-prefix">Happy Birthday</p>
+                <h1 class="birthday-name">Florencio Chingui</h1>
                 
-                <div class="cake-container">
-                    <img src="img/cake.gif" alt="Bolo de aniversário" class="cake">
+                <div class="birthday-divider"></div>
+                
+                <div class="birthday-messages">
+                    <p class="birthday-msg">Que este novo ano traga muita</p>
+                    <p class="birthday-msg highlight">alegria, saúde e realização!</p>
+                    
+                    <p class="birthday-msg">
+                        Hoje celebramos a sua vida e todos os momentos 
+                        especiais que nos trouxe até aqui.
+                    </p>
+                    
+                    <p class="birthday-msg">
+                        Desejamos um dia tão maravilhoso 
+                        quanto a pessoa que você é.
+                    </p>
+                    
+                    <p class="birthday-quote">
+                        "A vida é uma coleção de momentos, e hoje 
+                        celebramos o melhor de todos — o seu nascimento."
+                    </p>
+                    
+                    <p class="birthday-msg">
+                        Que todos os seus sonhos se realizem e que a felicidade 
+                        esteja sempre ao seu lado.
+                    </p>
                 </div>
-            </main>
-            
-            <footer class="footer">
-                <button id="play-music" class="btn btn-secondary" aria-label="Tocar música">
-                    🎵 Tocar Música
-                </button>
-            </footer>
+                
+                <img src="img/cake.gif" alt="Bolo de aniversário" class="birthday-cake">
+                
+                <p class="birthday-footer">Com carinho e afeto ❤️</p>
+            </div>
         </div>
-        
-        <canvas id="confetti-canvas" aria-hidden="true"></canvas>
     </section>
 
-    <!-- Áudio -->
+    <!-- GALLERY PAGE -->
+    <section id="page-gallery" class="page">
+        <div class="gallery-grid">
+            <div class="gallery-item" data-index="0">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.34.jpeg" alt="Florencio Chingui" class="gallery-img">
+                <div class="gallery-label">Florencio Chingui</div>
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="WhatsApp Image 2026-06-15 at 14.49.31.jpeg" alt="Florencio Chingui - Momento especial" class="gallery-img">
+                <div class="gallery-label">Momento Especial</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-content">
+                <img id="modal-photo" src="" alt="Florencio Chingui" class="modal-photo">
+                <p class="modal-title">Feliz Aniversário</p>
+                <h2 class="modal-name">Florencio Chingui</h2>
+                <div class="modal-divider"></div>
+                <p class="modal-message">
+                    Que este novo ano traga muita alegria, saúde e realização!
+                    Hoje celebramos a sua vida e todos os momentos especiais.
+                </p>
+                <img src="img/cake.gif" alt="Bolo" class="modal-cake">
+                <br>
+                <button class="modal-btn" id="modal-music">
+                    <span>♪</span> Ouvir Música
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
     <audio id="background-music" loop preload="metadata">
-        <source src="music.mp3" type="audio/mpeg">
-        Seu navegador não suporta áudio.
+        <source src="08 - Gen 5.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="js/confetti.js"></script>
-    <script src="js/effects.js"></script>
-    <script src="js/main.js"></script>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute; overflow: hidden" color-interpolation-filters="sRGB">
+        <defs>
+            <filter id="liquid-glass-filter" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blurred" />
+                <feColorMatrix in="blurred" type="saturate" values="1.2" result="saturated" />
+                <feComponentTransfer in="saturated">
+                    <feFuncR type="linear" slope="1.05" intercept="0.02" />
+                    <feFuncG type="linear" slope="1.05" intercept="0.02" />
+                    <feFuncB type="linear" slope="1.05" intercept="0.02" />
+                </feComponentTransfer>
+            </filter>
+        </defs>
+    </svg>
+
+    <script>
+        // Particles
+        (function() {
+            const c = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+                c.appendChild(p);
+            }
+        })();
+
+        // Navigation
+        (function() {
+            const btns = document.querySelectorAll('.nav-btn');
+            const pages = document.querySelectorAll('.page');
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.page;
+                    btns.forEach(b => b.classList.remove('active'));
+                    pages.forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById('page-' + target).classList.add('active');
+                });
+            });
+        })();
+
+        // Gallery modal
+        (function() {
+            const items = document.querySelectorAll('.gallery-item');
+            const modal = document.getElementById('modal');
+            const modalPhoto = document.getElementById('modal-photo');
+            const closeBtn = document.getElementById('modal-close');
+
+            const photos = [
+                'WhatsApp Image 2026-06-15 at 14.45.34.jpeg',
+                'WhatsApp Image 2026-06-15 at 14.49.31.jpeg'
+            ];
+
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    const idx = item.dataset.index;
+                    modalPhoto.src = photos[idx];
+                    modal.classList.add('active');
+                    startConfetti();
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+                stopConfetti();
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    stopConfetti();
+                }
+            });
+        })();
+
+        // Confetti
+        let confettiRunning = false;
+        let confettiAnimId = null;
+
+        function startConfetti() {
+            if (confettiRunning) return;
+            confettiRunning = true;
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+            const colors = ['rgba(255,200,150,0.9)', 'rgba(255,180,120,0.9)', 'rgba(255,220,180,0.9)', 'rgba(255,215,150,0.9)'];
+
+            function create() {
+                return {
+                    x: Math.random() * canvas.width, y: -10,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 2 + 1, speedX: Math.random() * 2 - 1,
+                    rot: Math.random() * 360, rotSpd: Math.random() * 8 - 4, opacity: 1
+                };
+            }
+
+            function animate() {
+                if (!confettiRunning) return;
+                if (particles.length < 50 && Math.random() > 0.6) particles.push(create());
+                particles = particles.filter(p => {
+                    p.y += p.speedY; p.x += p.speedX; p.rot += p.rotSpd;
+                    if (p.y > canvas.height - 100) p.opacity -= 0.015;
+                    return p.opacity > 0 && p.y < canvas.height + 20;
+                });
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size / 2);
+                    ctx.restore();
+                });
+                confettiAnimId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function stopConfetti() {
+            confettiRunning = false;
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 500);
+        }
+
+        // Music
+        (function() {
+            const btn = document.getElementById('modal-music');
+            const music = document.getElementById('background-music');
+            let playing = false;
+
+            btn.addEventListener('click', () => {
+                if (playing) {
+                    music.pause();
+                    btn.innerHTML = '<span>♪</span> Ouvir Música';
+                } else {
+                    music.play().catch(() => {});
+                    btn.innerHTML = '<span>■</span> Pausar';
+                }
+                playing = !playing;
+            });
+        })();
+    </script>
 </body>
 </html>
